@@ -1,0 +1,17 @@
+[build]
+  # Perintah untuk menginstal dependensi Python
+  command = "pip install -r requirements.txt"
+  
+  # Nama folder tempat Netlify Functions Anda berada
+  functions = "api"
+  
+  # Direktori yang akan di-publish (tidak terlalu penting
+  # karena Flask menangani routing, tapi tetap diperlukan)
+  publish = "."
+
+# Aturan ini mengarahkan SEMUA permintaan (/*) 
+# ke fungsi Flask Anda (api/app.py)
+[[redirects]]
+  from = "/*"
+  to = "/api/app"
+  status = 200
